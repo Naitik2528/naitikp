@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naitik Parmar | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#020617;
+color:white;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* ===== LOADER ===== */
+
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#020617;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
+
+.loader-circle{
+width:60px;
+height:60px;
+border:4px solid rgba(56,189,248,0.2);
+border-top:4px solid #38bdf8;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+/* ===== CURSOR ===== */
+
+.cursor{
+position:fixed;
+width:20px;
+height:20px;
+border-radius:50%;
+background:#38bdf8;
+pointer-events:none;
+mix-blend-mode:screen;
+filter:blur(8px);
+z-index:999;
+}
+
+/* ===== BACKGROUND ===== */
+
+#bgCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+position:fixed;
+width:100%;
+top:0;
+display:flex;
+justify-content:flex-end;
+padding:20px 8%;
+background:rgba(15,23,42,0.6);
+backdrop-filter: blur(12px);
+border-bottom:1px solid rgba(56,189,248,0.2);
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin-left:30px;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:0 8%;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+background:#38bdf8;
+filter:blur(120px);
+opacity:0.15;
+z-index:-1;
+}
+
+.container{
+display:flex;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+/* Profile Photo Perfect Circle */
+
+.profile img{
+width:260px;
+height:260px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid #38bdf8;
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 25px #38bdf8;}
+50%{box-shadow:0 0 70px #38bdf8;}
+100%{box-shadow:0 0 25px #38bdf8;}
+}
+
+/* Text */
+
+.hero-text h1{
+font-size:52px;
+color:#38bdf8;
+}
+
+.hero-text h3{
+color:#94a3b8;
+margin:10px 0;
+}
+
+.hero-text p{
+line-height:1.6;
+margin-bottom:25px;
+max-width:520px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 32px;
+background:#38bdf8;
+color:black;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+transition:0.4s;
+}
+
+.btn:hover{
+transform:translateY(-3px) scale(1.05);
+box-shadow:0 0 30px #38bdf8;
+}
+
+/* Sections */
+
+section{
+padding:100px 8%;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h2{
+color:#38bdf8;
+margin-bottom:25px;
+font-size:30px;
+}
+
+/* Cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(15,23,42,0.7);
+padding:25px;
+border-radius:15px;
+transition:0.4s;
+border:1px solid rgba(56,189,248,0.1);
+backdrop-filter: blur(10px);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+border:1px solid #38bdf8;
+box-shadow:0 0 40px rgba(56,189,248,0.4);
+}
+
+/* Contact Links */
+
+a{
+color:#38bdf8;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:20px;
+color:#94a3b8;
+border-top:1px solid rgba(56,189,248,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<div class="loader-circle"></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+
+<div class="container">
+
+<div class="profile">
+<img src="profile.jpg" alt="Profile">
+</div>
+
+<div class="hero-text">
+<h1>Naitik Parmar</h1>
+<h3>ECE Engineer | VLSI & Embedded Enthusiast</h3>
+
+<p>
+Final-year Electronics & Communication Engineering student passionate about
+VLSI design, semiconductor technologies, and embedded systems with hands-on
+experience in SSIP-approved hardware projects.
+</p>
+
+<a class="btn" href="resume.pdf">Download Resume</a>
+
+</div>
+</div>
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<p>
+Aspiring engineer with strong interest in VLSI, core electronics, and embedded systems.
+Passionate about semiconductor technologies and hardware innovation.
+</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Core Electronics</h3>
+<p>Analog, Digital Electronics, Semiconductor Fundamentals</p>
+</div>
+
+<div class="card">
+<h3>VLSI</h3>
+<p>Verilog HDL, Digital Design, Timing Concepts</p>
+</div>
+
+<div class="card">
+<h3>Embedded Systems</h3>
+<p>Embedded C, STM32, Sensors, Motor Control</p>
+</div>
+
+<div class="card">
+<h3>Tools</h3>
+<p>Linux, GitHub, PCB Design, Simulation Tools</p>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Smart Docking System (SSIP Approved)</h3>
+<p>Autonomous docking system using embedded controller and sensors.</p>
+</div>
+
+<div class="card">
+<h3>Solar Panel Cleaning Robot</h3>
+<p>Automated robotic system for solar panel cleaning with motor control.</p>
+</div>
+
+<div class="card">
+<h3>Digital Counter (Verilog)</h3>
+<p>Designed and simulated digital counter using Verilog HDL.</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+
+<p>Email:
+<a href="parmarnaitik713@gmail.com">
+parmarnaitik713@gmail.com
+</a>
+</p>
+
+<p>LinkedIn:
+<a href="https://www.linkedin.com/in/naitik-parmar-753870271?utm_source=share_via&utm_content=profile&utm_medium=member_android">
+linkedin.com/in/yourname
+</a>
+</p>
+
+<p>GitHub:
+<a href="https://github.com/yourusername" target="_blank">
+github.com/yourusername
+</a>
+</p>
+
+</section>
+
+<footer>
+© 2026 Naitik Parmar | Portfolio
+</footer>
+
+<script>
+
+/* LOADER */
+window.addEventListener("load",()=>{
+document.getElementById("loader").style.display="none";
+});
+
+/* CURSOR */
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* SCROLL ANIMATION */
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+/* CIRCUIT BACKGROUND */
+
+const canvas=document.getElementById("bgCanvas");
+const ctx=canvas.getContext("2d");
+
+function resizeCanvas(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+let nodes=[];
+let lines=[];
+
+for(let i=0;i<60;i++){
+nodes.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:2+Math.random()*2
+});
+}
+
+for(let i=0;i<40;i++){
+lines.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+length:120+Math.random()*200,
+speed:0.3+Math.random()*0.5,
+horizontal:Math.random()>0.5
+});
+}
+
+function drawCircuit(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+lines.forEach(l=>{
+
+ctx.beginPath();
+
+if(l.horizontal){
+ctx.moveTo(l.x,l.y);
+ctx.lineTo(l.x+l.length,l.y);
+l.x+=l.speed;
+if(l.x>canvas.width) l.x=-l.length;
+}else{
+ctx.moveTo(l.x,l.y);
+ctx.lineTo(l.x,l.y+l.length);
+l.y+=l.speed;
+if(l.y>canvas.height) l.y=-l.length;
+}
+
+ctx.strokeStyle="rgba(56,189,248,0.25)";
+ctx.lineWidth=2;
+ctx.stroke();
+
+});
+
+nodes.forEach(n=>{
+ctx.beginPath();
+ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+ctx.fillStyle="#38bdf8";
+ctx.shadowBlur=15;
+ctx.shadowColor="#38bdf8";
+ctx.fill();
+ctx.shadowBlur=0;
+});
+
+requestAnimationFrame(drawCircuit);
+}
+
+drawCircuit();
+
+</script>
+
+</body>
+</html>
